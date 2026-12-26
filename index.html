@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Hand Cricket</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <section id="screen-home" class="screen active">
+    <div class="corner">
+      <button class="icon-btn" id="btn-help-home" aria-label="Rules of Play">?</button>
+      <button class="icon-btn" id="btn-menu-home" aria-label="Menu">&#9776;</button>
+    </div>
+    <h1>Hand Cricket</h1>
+    <div class="hero-hands" id="hero-hands"></div>
+    <button class="btn big huge" id="btn-quick">Quick Play</button>
+    <p class="quick-note" id="quick-note"></p>
+    <button class="btn ghost" id="btn-play-computer">Set up a match</button>
+    <p class="note">Same throw = OUT. Different throw = runs!</p>
+    <p class="version" id="version"></p>
+  </section>
+
+  <section id="screen-how" class="screen">
+    <h2>Rules of Play</h2>
+    <div class="rules">
+      <h3>1. The throws</h3>
+      <div class="rule-hands" id="rule-hands"></div>
+      <p>Fingers are worth 1 to 5 runs. A thumbs-up is worth 6.</p>
+      <h3>2. Each ball</h3>
+      <p>Count 1, 2, 3. Both players throw at the same time.</p>
+      <p><b class="ok">Different throws:</b> the batter scores the runs of their own throw.</p>
+      <p><b class="bad">Same throws:</b> the batter is OUT.</p>
+      <h3>3. The match</h3>
+      <p>Win the coin toss to choose batting or bowling first.</p>
+      <p>The first side bats until all its wickets are gone. Then the sides swap.</p>
+      <p>The second side chases the first score plus 1. Pass it and you win straight away. Lose all wickets first and the other side wins. Equal scores is a tie.</p>
+      <h3>4. Maths bonus (if ticked in setup)</h3>
+      <p>After each ball that scores runs, add the runs to the score and type the new score.</p>
+      <p><b class="ok">Right:</b> &frac14; run. <b class="ok">Right in the first half of the time:</b> &frac12; run. <b class="bad">Wrong or too slow:</b> no problem, nothing is taken away.</p>
+      <p>When you bat, these are bonus runs for you. When you bowl, they are runs saved, taken off the other team's score.</p>
+      <p>An over is 6 balls. The dots under the score show the balls of the over, and the gold badge shows the maths bonus so far in this over.</p>
+      <p>At the end of each over the bonus is rounded up to whole runs and goes into the score, so 1&frac14; becomes 2. An over that is cut short by the end of an innings is settled the same way.</p>
+      <p>Bowling second: if the other team passes the target in the middle of an over, the over ends there and your runs saved come off first. They may still need more runs. Batting second: if you are out just short of the target, the bonus from your last over is still added, and it can win the match.</p>
+      <h3>5. Computer levels</h3>
+      <p><b>Easy</b> throws at random. <b>Medium</b> watches which number you play most. <b>Hard</b> is a Mind Reader: it learns your patterns, so mix up your throws! Change the level under More options.</p>
+      <h3>6. The buttons</h3>
+      <p><b>?</b> opens these rules and pauses the game. <b>&#9776;</b> opens the menu: auto count, sound, Top Scores and quit.</p>
+      <p>The count for the next ball starts by itself. Pick before 3! If you are too slow, your last throw is used again. Switch "Auto count" off in the menu to start each ball yourself.</p>
+    </div>
+    <button class="btn big" id="btn-how-back">Back</button>
+  </section>
+
+  <section id="screen-records" class="screen">
+    <h2>Records</h2>
+    <div class="seg" id="rec-tabs">
+      <button data-tab="top" class="on">Top Scores</button><button data-tab="bonus">Top Bonus</button><button data-tab="matches">Matches</button>
+    </div>
+    <div id="rec-top-wrap">
+      <div id="rec-top" class="rec-list"></div>
+      <div class="rec-manage">
+        <button class="link-btn" id="btn-rec-manage">Manage scores</button>
+        <div id="manage-box" class="manage-box hidden">
+          <span>This deletes every top score and match record on this device. It cannot be undone.</span>
+          <button class="btn danger small" id="btn-rec-clear">Clear all records</button>
+        </div>
+      </div>
+    </div>
+    <div id="rec-bonus" class="rec-list hidden"></div>
+    <div id="rec-matches" class="hidden">
+      <div id="rec-summary" class="rec-summary"></div>
+      <div id="rec-list" class="rec-list"></div>
+    </div>
+    <button class="btn big" id="btn-rec-back">Back</button>
+  </section>
+
+  <section id="screen-setup" class="screen">
+    <h2>Match Setup</h2>
+    <div class="setup-card">
+      <label class="field">Your name
+        <input id="player-name" type="text" maxlength="14" value="Player" autocomplete="off">
+      </label>
+      <div class="field">Wickets
+        <div class="stepper">
+          <button class="btn round" id="wk-minus" aria-label="fewer wickets">&minus;</button>
+          <span id="wk-count" class="count">1</span>
+          <button class="btn round" id="wk-plus" aria-label="more wickets">+</button>
+        </div>
+      </div>
+      <div class="field">Play against
+        <div class="seg" id="country-seg">
+          <button data-country="india">India</button><button data-country="australia">Australia</button><button data-country="england">England</button>
+        </div>
+        <small id="country-note"></small>
+      </div>
+      <div class="field maths-field">
+        <label class="switch tick"><input type="checkbox" id="maths-on"> <span>Play for maths bonus runs</span></label>
+        <div id="maths-more" class="maths-more">
+          <ul class="explain">
+            <li>After each scoring ball, add the runs to the score and type the new score.</li>
+            <li>Right: +&frac14; run. Quick: +&frac12; run. Wrong: no problem.</li>
+            <li>At the end of every over (6 balls) they are rounded up and added to the score. When you bowl, they are runs saved.</li>
+          </ul>
+          <div class="secs">
+            <span>Time per sum</span>
+            <div class="stepper">
+              <button class="btn round sm" id="secs-minus" aria-label="less time">&minus;</button>
+              <span id="secs-count" class="count sm">10 s</span>
+              <button class="btn round sm" id="secs-plus" aria-label="more time">+</button>
+            </div>
+          </div>
+          <small id="secs-note"></small>
+        </div>
+      </div>
+      <details class="more" id="more-options">
+        <summary>More options</summary>
+        <div class="field">Computer level
+          <div class="seg" id="level-seg">
+            <button data-level="easy">Easy</button><button data-level="medium">Medium</button><button data-level="hard">Hard</button>
+          </div>
+          <small id="level-note"></small>
+        </div>
+        <div class="field" id="names-field">Batters
+          <label class="switch"><input type="checkbox" id="same-name" checked> <span>Use my name for every batter</span></label>
+          <div id="batter-names" class="batter-names hidden"></div>
+        </div>
+      </details>
+    </div>
+    <button class="btn big" id="btn-to-toss">Go to the Toss</button>
+    <button class="btn ghost" id="btn-setup-back">Back</button>
+  </section>
+
+  <section id="screen-toss" class="screen">
+    <h2>Coin Toss</h2>
+    <p id="toss-vs" class="toss-vs"></p>
+    <div class="toss-stage" aria-hidden="true">
+      <div id="coin-fly" class="coin-fly">
+        <div id="coin" class="coin3d">
+          <div class="coin-face heads">
+<svg class="coin-svg" viewBox="0 0 200 200" aria-hidden="true">
+<circle cx="100" cy="100" r="94" fill="#F0B429" stroke="#5B2F12" stroke-width="6"/>
+<circle cx="100" cy="100" r="84" fill="none" stroke="#FFE9A0" stroke-width="3" stroke-dasharray="1.5 7" stroke-linecap="round"/>
+<circle cx="100" cy="100" r="76" fill="#FFD45C" stroke="#C98512" stroke-width="4"/>
+<path d="M44 78 A60 60 0 0 1 80 42" fill="none" stroke="#FFF6D6" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+<defs><path id="coin-arc-h" d="M45 104 A55 55 0 0 1 155 104"/></defs>
+<text font-family="Trebuchet MS, Segoe UI, sans-serif" font-size="19" font-weight="900" fill="#8A5A0B" letter-spacing="3"><textPath href="#coin-arc-h" startOffset="50%" text-anchor="middle">HEADS</textPath></text>
+<g stroke="#8A5A0B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="100" cy="122" r="27" fill="#FFE08A"/>
+<path d="M73 116 Q73 86 100 86 Q127 86 127 116 Z" fill="#F0B429"/>
+<path d="M118 114 L146 112 Q148 120 138 121 L112 121 Z" fill="#F0B429"/>
+<circle cx="91" cy="126" r="1.5" fill="#8A5A0B" stroke-width="3"/>
+<circle cx="107" cy="126" r="1.5" fill="#8A5A0B" stroke-width="3"/>
+<path d="M89 135 Q99 143 109 135" fill="none"/>
+</g>
+</svg>
+          </div>
+          <div class="coin-face tails">
+<svg class="coin-svg" viewBox="0 0 200 200" aria-hidden="true">
+<circle cx="100" cy="100" r="94" fill="#F0B429" stroke="#5B2F12" stroke-width="6"/>
+<circle cx="100" cy="100" r="84" fill="none" stroke="#FFE9A0" stroke-width="3" stroke-dasharray="1.5 7" stroke-linecap="round"/>
+<circle cx="100" cy="100" r="76" fill="#FFD45C" stroke="#C98512" stroke-width="4"/>
+<path d="M44 78 A60 60 0 0 1 80 42" fill="none" stroke="#FFF6D6" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+<defs><path id="coin-arc-t" d="M45 104 A55 55 0 0 1 155 104"/></defs>
+<text font-family="Trebuchet MS, Segoe UI, sans-serif" font-size="19" font-weight="900" fill="#8A5A0B" letter-spacing="3"><textPath href="#coin-arc-t" startOffset="50%" text-anchor="middle">TAILS</textPath></text>
+<g stroke="#8A5A0B" stroke-width="3.5" stroke-linejoin="round">
+<g transform="rotate(-38 100 112)"><rect x="93" y="100" width="14" height="50" rx="6" fill="#F0B429"/><rect x="96.5" y="76" width="7" height="26" rx="3" fill="#FFE08A"/></g>
+<g transform="rotate(38 100 112)"><rect x="93" y="100" width="14" height="50" rx="6" fill="#F0B429"/><rect x="96.5" y="76" width="7" height="26" rx="3" fill="#FFE08A"/></g>
+<circle cx="100" cy="146" r="10" fill="#FFE08A"/>
+<path d="M94 140 Q97.5 146 94 152 M106 140 Q102.5 146 106 152" fill="none" stroke-width="2.2"/>
+</g>
+</svg>
+          </div>
+        </div>
+      </div>
+      <div id="toss-hand" class="toss-hand"><img id="toss-hand-img" class="hand-svg" src="hands/0.png" alt="" draggable="false"></div>
+    </div>
+    <p id="toss-result" class="toss-result" aria-live="polite"></p>
+    <p id="toss-msg">Call it!</p>
+    <div id="toss-call" class="row">
+      <button class="btn big" data-call="heads">Heads</button>
+      <button class="btn big" data-call="tails">Tails</button>
+    </div>
+    <div id="toss-choice" class="row hidden">
+      <button class="btn big" data-choice="bat">Bat first</button>
+      <button class="btn big" data-choice="bowl">Bowl first</button>
+    </div>
+    <button class="btn big hidden" id="btn-toss-continue">Start the match</button>
+  </section>
+
+  <section id="screen-play" class="screen">
+    <div class="scoreboard">
+      <div class="sb-left"><div id="sb-innings">Innings 1</div><div id="sb-wk">Wickets left: 1</div></div>
+      <div class="sb-mid">
+        <div class="big-score"><span id="sb-score">0</span><small id="sb-bonus" class="sb-bonus hidden"></small></div>
+        <div id="sb-over" class="sb-over hidden"><span id="sb-over-no">Over 1</span><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="sb-right">
+        <button class="icon-btn" id="btn-rules" aria-label="Rules of Play">?</button>
+        <button class="icon-btn" id="btn-menu" aria-label="Menu">&#9776;</button>
+      </div>
+      <div id="sb-target" class="target"></div>
+    </div>
+    <div class="arena">
+      <div class="side me">
+        <span id="me-label" class="label">You</span>
+        <div class="hand-wrap"><div class="hand" id="hand-me"></div></div>
+        <span class="num" id="num-me"></span>
+      </div>
+      <div class="center">
+        <div id="center-main" class="center-main"></div>
+        <div id="center-sub" class="center-sub"></div>
+      </div>
+      <div class="side opp">
+        <span id="opp-label" class="label">Computer</span>
+        <div class="hand-wrap opp"><div class="hand" id="hand-opp"></div></div>
+        <span class="num" id="num-opp"></span>
+      </div>
+    </div>
+    <p id="prompt" class="prompt">Tap a number to start the count!</p>
+    <div class="throws" id="throws"></div>
+    <form class="maths hidden" id="maths" autocomplete="off" aria-label="Quick Maths">
+      <div class="maths-head"><b>Quick Maths</b> <span id="maths-total" class="maths-total"></span></div>
+      <label class="maths-q"><span id="maths-q">12 + 4 =</span>
+        <input id="maths-in" class="maths-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3"
+               autocomplete="off" enterkeyhint="done" placeholder="?" aria-label="Your answer">
+      </label>
+      <div class="maths-bar"><div id="maths-fill"></div><i class="half" aria-hidden="true"></i></div>
+      <div class="maths-foot"><span id="maths-hint">Quick: +&frac12;</span><button class="btn small" id="maths-ok" type="submit">OK</button></div>
+    </form>
+    <div id="overlay" class="overlay hidden">
+      <div class="card">
+        <h2 id="overlay-title"></h2>
+        <div id="overlay-sums" class="sums"></div>
+        <p id="overlay-text"></p>
+        <button class="btn big" id="overlay-btn">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-result" class="screen">
+    <h2 id="result-title">Result</h2>
+    <p id="result-text" class="result-text"></p>
+    <div id="result-scores" class="result-scores"></div>
+    <div id="result-sums" class="sums result-sums"></div>
+    <div id="result-batters" class="result-batters"></div>
+    <div class="row">
+      <button class="btn big" id="btn-again">Play Again</button>
+      <button class="btn ghost" id="btn-home">Home</button>
+    </div>
+    <div id="result-top" class="result-top">
+      <div class="seg small hidden" id="result-top-tabs"><button data-rt="runs" class="on">Top Scores</button><button data-rt="bonus">Top Bonus</button></div>
+      <div id="result-top-list"></div>
+    </div>
+  </section>
+
+</main>
+<div id="menu" class="sheet hidden" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="sheet-card">
+    <h2>Menu</h2>
+    <button class="btn ghost" id="menu-settings">Match settings</button>
+    <button class="btn ghost" id="menu-records">Top Scores &amp; Records</button>
+    <button class="btn ghost" id="menu-auto">Auto count: ON</button>
+    <button class="btn ghost" id="menu-sound">Sound: ON</button>
+    <button class="btn ghost" id="menu-quit">Quit match</button>
+    <button class="btn big" id="menu-close">Close</button>
+  </div>
+</div>
+<div id="fx" class="fx" aria-hidden="true"></div>
+<script src="game.js"></script>
+<script src="ai.js"></script>
+<script src="hands.js"></script>
+<script src="storage.js"></script>
+<script src="sound.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
