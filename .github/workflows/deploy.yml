@@ -1,0 +1,87 @@
+# Puts two copies of the game on GitHub Pages:
+#   /          production: the latest published release
+#   /staging/  staging: whatever is on main right now
+#
+# Merging to main updates staging only. Publishing a release updates production.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:   # adds a "Run workflow" button, used to roll back
+
+permissions:
+  contents: read
+
+# One deploy at a time.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0          # all history and tags, so we can read the released version
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Find the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>error.txt); then
+            echo "Production will be release $tag"
+            echo "PROD_REF=refs/tags/$tag" >> "$GITHUB_ENV"
+          elif grep -q "HTTP 404" error.txt; then
+            echo "No release yet, so production will match main"
+            echo "PROD_REF=HEAD" >> "$GITHUB_ENV"
+          else
+            cat error.txt
+            exit 1
+          fi
+
+      - name: Build production
+        run: |
+          mkdir site
+          git archive "$PROD_REF" | tar -x -C site
+          rm -rf site/staging
+          (cd site && node game.test.js)
+
+      - name: Build staging
+        run: |
+          mkdir site/staging
+          git archive HEAD | tar -x -C site/staging
+          cd site/staging
+          # Keep staging scores apart from real ones, and label the page.
+          sed -i "s/'handcricket\./'handcricket-staging./g" ./*.js
+          sed -i 's#</body>#<div style="position:fixed;left:0;bottom:0;z-index:9999;padding:2px 8px;background:\#c00;color:\#fff;font:bold 12px sans-serif;pointer-events:none">STAGING</div>\n</body>#' index.html
+          grep -q ">STAGING<" index.html
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    name: deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

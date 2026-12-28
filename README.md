@@ -6,6 +6,19 @@ The school-playground hand cricket game, in your browser. Throw 1 to 5 fingers o
 
 Works on phones, tablets and laptops. No sign-up, no install. Scores are saved in your own browser.
 
+## How changes reach the game
+
+1. Make your change on a **branch**, a separate copy that can't break anything.
+2. Open a **pull request**. The game's tests run by themselves.
+3. The maintainer reviews it and **merges** it into `main`.
+4. A few minutes later it's on **[staging](https://darth0525.github.io/hand-cricket-game/staging/)**, the test copy with a red STAGING label. Try it there.
+5. When staging looks good, the maintainer publishes a **release**, and the [live game](https://darth0525.github.io/hand-cricket-game/) updates.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) explains every step, including the one-time setup.
+
+## More to read
+
+- [How to contribute](CONTRIBUTING.md)
 - [Product requirements (PRD)](PRD.md)
 - [Changelog](CHANGELOG.md)
 

@@ -1,6 +1,6 @@
 # Hand Cricket: product requirements (PRD)
 
-**Covers:** version 0.5.9 · **Updated:** 25 December 2026 · **Status:** v0.5 is built; a play-test is next
+**Covers:** version 0.5.9 · **Updated:** 26 December 2026 · **Status:** v0.5 is built; a play-test is next
 
 Hand Cricket is a browser game of the playground hand game, played against the computer. Each ball, both players throw 1 to 6 on a count of 1, 2, 3: different throws score runs for the batter, and the same throw is out. An optional maths bonus asks the player to add each ball's runs to the score, and pays in bonus runs. The game runs from one folder, with no install, no server and no account.
 
@@ -21,6 +21,7 @@ Version 0.5 is the "simpler and prettier" release. It adds Quick Play, a short s
 - [Risks, assumptions and open questions](#risks-assumptions-and-open-questions)
 - [Play-test plan](#play-test-plan)
 - [Running the game](#running-the-game)
+- [Releasing the game](#releasing-the-game)
 
 ## Problem and why now
 
@@ -420,3 +421,22 @@ Open `index.html` in any modern browser on a phone, tablet or laptop. There is n
 | `storage.js` | Settings, top scores, top bonuses and match records, kept in the browser |
 | `game.test.js` | Rule tests: run `node game.test.js` |
 | `CHANGELOG.md` | Every version and what changed |
+| `CONTRIBUTING.md` | How to make a change and publish a release |
+| `.github/` | Automatic tests and deploys, and the issue and pull request forms |
+
+## Releasing the game
+
+Players only get versions that someone has tried first. GitHub Pages hosts two copies of the game:
+
+| Copy | Address | What it shows |
+| --- | --- | --- |
+| Staging | https://darth0525.github.io/hand-cricket-game/staging/ | Whatever is on `main`, with a red STAGING label and separate scores |
+| Live | https://darth0525.github.io/hand-cricket-game/ | The latest published release |
+
+1. A change is made on a branch and sent as a pull request.
+2. The rule tests run by themselves, and the maintainer reviews the change.
+3. Merging to `main` updates staging only.
+4. The maintainer plays a match on staging.
+5. Publishing a release with a tag such as `v0.5.11` updates the live game.
+
+If a release goes wrong, the maintainer can put the previous one back. [CONTRIBUTING.md](CONTRIBUTING.md#for-the-maintainer) has the exact steps and the one-time setup.

@@ -6,6 +6,12 @@ Version numbers are MAJOR.MINOR.PATCH.
 - MAJOR (1.x to 2.0): a big change in how the game is played or saved.
 - 0.x means "still being built". 1.0 is the first version we call finished.
 
+## Unreleased
+These change how the game is built and shared, not how it plays, so the version number stays the same.
+- There are now two copies online. Merging to `main` updates staging, a test copy with a red STAGING label and its own scores. The live game changes only when a release such as v0.5.11 is published.
+- Issues and pull requests now start with a short form to fill in.
+- The README and contributing guide explain each step from a change to a release, with the one-time setup and how to go back to an earlier version.
+
 ## 0.5.10 (25 Dec 2026)
 - Quick Maths bonus is now off by default. It is switched off once on this update; after that the game remembers whatever you choose.
 

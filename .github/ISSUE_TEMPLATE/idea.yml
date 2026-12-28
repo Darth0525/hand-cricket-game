@@ -1,0 +1,26 @@
+name: I have an idea
+description: Suggest something new, or a way to make the game better
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome, big or small! This page is public, so please leave out personal details.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What's your idea?
+      placeholder: Add more teams to play against.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: How would it make the game better?
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to build it?
+      options:
+        - label: Yes, I'd like to try making this change myself

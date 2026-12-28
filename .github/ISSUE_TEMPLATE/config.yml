@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Want to help build the game?
+    url: https://github.com/darth0525/hand-cricket-game/blob/main/CONTRIBUTING.md
+    about: The contributing guide shows how to make a change, step by step.
